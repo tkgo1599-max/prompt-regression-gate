@@ -91,7 +91,7 @@ xychart-beta
 | 500 | 1.01 | 495.2 | 0.80 | 2.30 | 3.30 |
 | 1000 | 2.24 | 446.2 | 0.82 | 3.02 | 4.40 |
 
-Throughput degrades about 17% from 100 to 1,000 cases: per-case latency stays flat (p50 0.74 to 0.82 ms) while tail latency grows with GC pressure from accumulating result objects, so the wall-time curve bends slightly upward. At realistic golden-suite sizes (tens to low hundreds of cases) the gate is effectively free in CI.
+Throughput degrades about 17% from 100 to 1,000 cases: per-case p50 stays essentially flat (0.74 to 0.82 ms) while p95 and p99 grow with suite size, so the wall-time curve bends slightly upward at the tail. At realistic golden-suite sizes (tens to low hundreds of cases) the gate is effectively free in CI.
 
 ## Architecture decisions
 
