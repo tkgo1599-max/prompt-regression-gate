@@ -35,7 +35,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     run_p = sub.add_parser("run", help="run the suite and write results JSON")
-    run_p.add_argument("-o", "--output", default=None, help="results path (default: results/run.json)")
+    run_p.add_argument(
+        "-o", "--output", default=None, help="results path (default: results/run.json)"
+    )
     sub.add_parser("gate", help="run suite, compare to baseline, exit 1 on regression")
     sub.add_parser("update-baseline", help="run the suite and overwrite the baseline")
     return parser

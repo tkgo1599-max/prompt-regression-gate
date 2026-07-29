@@ -27,7 +27,6 @@ def token_f1(output: str, reference: str) -> float:
         return 1.0
     if not out_tokens or not ref_tokens:
         return 0.0
-    common: dict[str, int] = {}
     ref_counts: dict[str, int] = {}
     for t in ref_tokens:
         ref_counts[t] = ref_counts.get(t, 0) + 1
