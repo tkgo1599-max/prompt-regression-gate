@@ -69,6 +69,7 @@ pytest                          # 59 tests
 pregate -c pregate.yaml gate    # gate the current captures: PASS, exit 0
 PREGATE_RESPONSES_PATH=evals/responses/model-b.json pregate -c pregate.yaml gate
 # GATE: FAIL (7 regressions), exit 1: the seeded bad candidate is blocked
+make demo                       # or run both gates in one step
 ```
 
 To gate your own service: write `evals/suite.yaml` cases, capture your model's outputs to a responses JSON (`pregate run` against provider `openai` writes results you can freeze), run `pregate update-baseline` once on a good capture, and add `pregate gate` to CI. Every field in `pregate.yaml` can be overridden with `PREGATE_<FIELD>` environment variables.
