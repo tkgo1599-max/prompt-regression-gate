@@ -1,0 +1,177 @@
+# Golden eval suite for a customer-support summarization and extraction service.
+# Each case declares which checks apply. Contexts are the source documents the
+# model saw; grounding scores outputs against them.
+cases:
+  - id: sum-001
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4821: Customer reports that invoice PDF downloads fail with a 502
+      error since Tuesday. They use the EU region. Retries do not help. The
+      customer is on the Business plan and asks for a refund of March fees.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: Customer reports that invoice PDF downloads fail with a 502 error
+      since Tuesday. They use the EU region. Retries do not help. The customer
+      is on the Business plan and asks for a refund of March fees.
+    reference: >
+      Customer on the Business plan in the EU region cannot download invoice
+      PDFs, getting a 502 error since Tuesday even after retries. They request
+      a refund of March fees.
+
+  - id: sum-002
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4822: User cannot add a new team member. The invite email is never
+      received. Spam folder checked. Workspace has 4 of 5 seats used. Problem
+      started after the workspace was renamed.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: User cannot add a new team member. The invite email is never
+      received. Spam folder checked. Workspace has 4 of 5 seats used. Problem
+      started after the workspace was renamed.
+    reference: >
+      User cannot add a team member because invite emails are never received,
+      even though seats are available. The issue began after the workspace was
+      renamed.
+
+  - id: sum-003
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4823: API requests return 429 during the nightly sync between 2
+      and 3 AM UTC. The integration uses a single API key across 12 workers.
+      Customer asks whether a higher rate limit tier exists.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: API requests return 429 during the nightly sync between 2 and 3
+      AM UTC. The integration uses a single API key across 12 workers. Customer
+      asks whether a higher rate limit tier exists.
+    reference: >
+      Nightly sync between 2 and 3 AM UTC hits 429 rate limits because 12
+      workers share one API key. Customer asks about a higher rate limit tier.
+
+  - id: sum-004
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4824: Mobile app crashes on launch after the 3.2.1 update on
+      Android 14 devices. Reinstalling does not help. Crash logs were attached
+      by the customer. iOS devices are unaffected.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: Mobile app crashes on launch after the 3.2.1 update on Android 14
+      devices. Reinstalling does not help. Crash logs were attached by the
+      customer. iOS devices are unaffected.
+    reference: >
+      The mobile app crashes on launch on Android 14 after the 3.2.1 update,
+      and reinstalling does not help. Crash logs are attached and iOS is
+      unaffected.
+
+  - id: sum-005
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4825: Customer says exported CSV files use commas inside quoted
+      fields which breaks their legacy parser. They request an option for
+      semicolon delimiters. Export volume is about 200 files per day.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: Customer says exported CSV files use commas inside quoted fields
+      which breaks their legacy parser. They request an option for semicolon
+      delimiters. Export volume is about 200 files per day.
+    reference: >
+      Exported CSV files with commas inside quoted fields break the customer's
+      legacy parser. They export about 200 files per day and request a
+      semicolon delimiter option.
+
+  - id: sum-006
+    checks: [similarity, grounding]
+    context: >
+      Ticket 4826: SSO login loops back to the sign-in page for users in the
+      contractors group. Regular employees can log in. The identity provider is
+      Okta and the group was created last week.
+    prompt: >
+      Summarize the following support ticket in two sentences.
+      Ticket: SSO login loops back to the sign-in page for users in the
+      contractors group. Regular employees can log in. The identity provider is
+      Okta and the group was created last week.
+    reference: >
+      SSO login loops back to the sign-in page for the contractors group while
+      regular employees can log in. The Okta group was created last week.
+
+  - id: ext-001
+    checks: [schema, grounding]
+    context: >
+      Ticket 4821: Customer reports that invoice PDF downloads fail with a 502
+      error since Tuesday. They use the EU region. Retries do not help. The
+      customer is on the Business plan and asks for a refund of March fees.
+    prompt: >
+      Extract JSON with keys ticket_id (integer), plan (string), region
+      (string), issue (string) from this ticket.
+      Ticket 4821: Customer reports that invoice PDF downloads fail with a 502
+      error since Tuesday. They use the EU region. Retries do not help. The
+      customer is on the Business plan and asks for a refund of March fees.
+    schema:
+      type: object
+      required: [ticket_id, plan, region, issue]
+      properties:
+        ticket_id: { type: integer }
+        plan: { type: string }
+        region: { type: string }
+        issue: { type: string }
+
+  - id: ext-002
+    checks: [schema, grounding]
+    context: >
+      Ticket 4823: API requests return 429 during the nightly sync between 2
+      and 3 AM UTC. The integration uses a single API key across 12 workers.
+      Customer asks whether a higher rate limit tier exists.
+    prompt: >
+      Extract JSON with keys ticket_id (integer), error_code (integer),
+      window (string), workers (integer) from this ticket.
+      Ticket 4823: API requests return 429 during the nightly sync between 2
+      and 3 AM UTC. The integration uses a single API key across 12 workers.
+    schema:
+      type: object
+      required: [ticket_id, error_code, window, workers]
+      properties:
+        ticket_id: { type: integer }
+        error_code: { type: integer }
+        window: { type: string }
+        workers: { type: integer }
+
+  - id: ext-003
+    checks: [schema, grounding]
+    context: >
+      Ticket 4824: Mobile app crashes on launch after the 3.2.1 update on
+      Android 14 devices. Reinstalling does not help. Crash logs were attached
+      by the customer. iOS devices are unaffected.
+    prompt: >
+      Extract JSON with keys ticket_id (integer), app_version (string),
+      platform (string), has_logs (boolean) from this ticket.
+      Ticket 4824: Mobile app crashes on launch after the 3.2.1 update on
+      Android 14 devices. Crash logs were attached by the customer.
+    schema:
+      type: object
+      required: [ticket_id, app_version, platform, has_logs]
+      properties:
+        ticket_id: { type: integer }
+        app_version: { type: string }
+        platform: { type: string }
+        has_logs: { type: boolean }
+
+  - id: ext-004
+    checks: [schema, grounding]
+    context: >
+      Ticket 4826: SSO login loops back to the sign-in page for users in the
+      contractors group. Regular employees can log in. The identity provider is
+      Okta and the group was created last week.
+    prompt: >
+      Extract JSON with keys ticket_id (integer), idp (string), affected_group
+      (string) from this ticket.
+      Ticket 4826: SSO login loops back to the sign-in page for users in the
+      contractors group. The identity provider is Okta.
+    schema:
+      type: object
+      required: [ticket_id, idp, affected_group]
+      properties:
+        ticket_id: { type: integer }
+        idp: { type: string }
+        affected_group: { type: string }

@@ -1,0 +1,9 @@
+# pregate configuration. Any field can be overridden with PREGATE_<FIELD> env vars.
+suite_path: evals/suite.yaml
+baseline_path: evals/baselines/main.json
+provider: offline
+responses_path: evals/responses/model-a.json
+tolerance: 0.02
+per_case_tolerance: 0.10
+fail_on_missing_baseline: true
+results_dir: results

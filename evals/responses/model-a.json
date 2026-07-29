@@ -1,0 +1,12 @@
+{
+  "sum-001": "Customer on the Business plan in the EU region cannot download invoice PDFs and gets a 502 error since Tuesday, retries do not help. They ask for a refund of March fees.",
+  "sum-002": "User cannot add a new team member because the invite email is never received even though seats are available. The problem started after the workspace was renamed.",
+  "sum-003": "The nightly sync between 2 and 3 AM UTC returns 429 errors because 12 workers share a single API key. The customer asks whether a higher rate limit tier exists.",
+  "sum-004": "The mobile app crashes on launch on Android 14 devices after the 3.2.1 update and reinstalling does not help. Crash logs were attached and iOS devices are unaffected.",
+  "sum-005": "Exported CSV files use commas inside quoted fields which breaks the customer's legacy parser. They export about 200 files per day and request a semicolon delimiter option.",
+  "sum-006": "SSO login loops back to the sign-in page for users in the contractors group while regular employees can log in. The Okta group was created last week.",
+  "ext-001": "{\"ticket_id\": 4821, \"plan\": \"Business\", \"region\": \"EU\", \"issue\": \"invoice PDF downloads fail with a 502 error\"}",
+  "ext-002": "{\"ticket_id\": 4823, \"error_code\": 429, \"window\": \"2 and 3 AM UTC\", \"workers\": 12}",
+  "ext-003": "{\"ticket_id\": 4824, \"app_version\": \"3.2.1\", \"platform\": \"Android 14\", \"has_logs\": true}",
+  "ext-004": "{\"ticket_id\": 4826, \"idp\": \"Okta\", \"affected_group\": \"contractors\"}"
+}

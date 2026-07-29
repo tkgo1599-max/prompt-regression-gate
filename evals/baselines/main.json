@@ -1,0 +1,51 @@
+{
+  "mean_scores": {
+    "grounding": 0.822875,
+    "schema": 1.0,
+    "similarity": 0.867064
+  },
+  "per_case": {
+    "ext-001": {
+      "grounding": 0.857143,
+      "schema": 1.0
+    },
+    "ext-002": {
+      "grounding": 0.692308,
+      "schema": 1.0
+    },
+    "ext-003": {
+      "grounding": 0.692308,
+      "schema": 1.0
+    },
+    "ext-004": {
+      "grounding": 0.625,
+      "schema": 1.0
+    },
+    "sum-001": {
+      "grounding": 0.75,
+      "similarity": 0.819672
+    },
+    "sum-002": {
+      "grounding": 0.833333,
+      "similarity": 0.807692
+    },
+    "sum-003": {
+      "grounding": 0.869565,
+      "similarity": 0.77193
+    },
+    "sum-004": {
+      "grounding": 1.0,
+      "similarity": 0.931034
+    },
+    "sum-005": {
+      "grounding": 0.909091,
+      "similarity": 0.909091
+    },
+    "sum-006": {
+      "grounding": 1.0,
+      "similarity": 0.962963
+    }
+  },
+  "provider": "offline",
+  "suite": "evals/suite.yaml"
+}
