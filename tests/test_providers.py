@@ -112,3 +112,11 @@ def test_openai_network_error_raises(monkeypatch):
     provider = OpenAICompatProvider(model="m", base_url="https://example.invalid/v1")
     with pytest.raises(ProviderError, match="unreachable"):
         provider.generate("c1", "prompt")
+
+
+def test_offline_rejects_non_string_responses(tmp_path):
+    """Regression test: parsed-JSON captures must fail fast at load time."""
+    p = tmp_path / "r.json"
+    p.write_text('{"c1": {"ticket_id": 1}, "c2": "fine"}')
+    with pytest.raises(ProviderError, match="non-string values for: c1"):
+        OfflineProvider(str(p))

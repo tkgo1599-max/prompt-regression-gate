@@ -90,7 +90,16 @@ def run_suite(suite_path: str, provider: ModelProvider) -> RunResult:
             for check_name in case["checks"]:
                 if check_name not in check_cache:
                     check_cache[check_name] = build_check(check_name)
-                result = check_cache[check_name].run(output, case)
+                try:
+                    result = check_cache[check_name].run(output, case)
+                except Exception as exc:  # noqa: BLE001, isolate bad cases
+                    error = f"check {check_name!r} raised {type(exc).__name__}: {exc}"
+                    errors += 1
+                    log.warning(
+                        "check crashed",
+                        extra={"ctx_case": case["id"], "ctx_error": error},
+                    )
+                    break
                 scores[check_name] = result.score
                 if result.detail:
                     details[check_name] = result.detail

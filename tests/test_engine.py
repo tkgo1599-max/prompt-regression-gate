@@ -54,3 +54,37 @@ def test_run_suite_counts_provider_errors(suite_file, tmp_path):
     assert result.errors == 1
     failed = [c for c in result.case_results if c.error]
     assert failed[0].case_id == "e1"
+
+
+def test_check_crash_is_isolated_to_its_case(tmp_path):
+    """Regression test: a malformed case schema must not kill the whole run."""
+    import json
+
+    suite = {
+        "cases": [
+            {
+                "id": "bad",
+                "checks": ["schema"],
+                "context": "x",
+                "prompt": "p",
+                "schema": {"type": "not-a-real-type"},
+            },
+            {
+                "id": "good",
+                "checks": ["similarity"],
+                "context": "x",
+                "prompt": "p",
+                "reference": "hello",
+            },
+        ]
+    }
+    sp = tmp_path / "suite.yaml"
+    sp.write_text(yaml.safe_dump(suite))
+    rp = tmp_path / "responses.json"
+    rp.write_text(json.dumps({"bad": "{}", "good": "hello"}))
+    result = run_suite(str(sp), OfflineProvider(str(rp)))
+    assert result.errors == 1
+    by_id = {c.case_id: c for c in result.case_results}
+    assert "SchemaError" in by_id["bad"].error
+    assert by_id["good"].error is None
+    assert result.mean_scores["similarity"] == 1.0

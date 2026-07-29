@@ -28,6 +28,13 @@ class OfflineProvider:
             raise ProviderError(f"responses file is not valid JSON: {exc}") from exc
         if not isinstance(data, dict):
             raise ProviderError("responses file root must be an object of case_id -> output")
+        non_strings = sorted(k for k, v in data.items() if not isinstance(v, str))
+        if non_strings:
+            sample = ", ".join(non_strings[:5])
+            raise ProviderError(
+                f"responses must be strings (raw model output); non-string values for: {sample}. "
+                "If your capture pipeline stored parsed JSON, re-capture the raw text."
+            )
         self._responses: dict[str, str] = data
         self.source = str(p)
 
