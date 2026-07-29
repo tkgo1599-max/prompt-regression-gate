@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-07-29T14:41:10-0400",
+  "python": "3.10.12",
+  "machine": "x86_64",
+  "note": "offline provider; measures check and engine overhead only, model inference time excluded by design",
+  "rows": [
+    {
+      "suite_size": 100,
+      "repeats": 3,
+      "wall_time_s_mean": 0.1866,
+      "cases_per_second": 535.9,
+      "case_latency_ms_p50": 0.743,
+      "case_latency_ms_p95": 1.8273,
+      "case_latency_ms_p99": 2.0081
+    },
+    {
+      "suite_size": 500,
+      "repeats": 3,
+      "wall_time_s_mean": 1.0098,
+      "cases_per_second": 495.2,
+      "case_latency_ms_p50": 0.795,
+      "case_latency_ms_p95": 2.3021,
+      "case_latency_ms_p99": 3.2993
+    },
+    {
+      "suite_size": 1000,
+      "repeats": 3,
+      "wall_time_s_mean": 2.2409,
+      "cases_per_second": 446.2,
+      "case_latency_ms_p50": 0.818,
+      "case_latency_ms_p95": 3.0172,
+      "case_latency_ms_p99": 4.396
+    }
+  ]
+}
